@@ -1,0 +1,7 @@
+---
+type Props = {
+    title: string;
+};
+const { title = "Explore" } = Astro.props as Props;
+---
+<a href="#" class="explore-btn">{title}</a>

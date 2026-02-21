@@ -1,0 +1,55 @@
+---
+import "../styles/main.scss";
+import "../styles/_components.scss";
+import MainNavigation from "../components/MainNavigation.astro";
+
+interface Props {
+	title: string;
+	bodyClass?: string;
+}
+
+const { title, bodyClass = "" } = Astro.props;
+
+// Determine current page for navigation highlighting
+const { pathname } = Astro.url;
+// Normalize pathname: remove trailing slash and ensure it starts with /
+const normalizedPathname = pathname.replace(/\/$/, "") || "/";
+
+const navData = [
+    { name: "Home", href: "/", number: "00", isActive: normalizedPathname === "/" ||  normalizedPathname === "" },
+    { name: "Destination", href: "/destination", number: "01", isActive: normalizedPathname.startsWith("/destination") },
+    { name: "Crew", href: "/crew", number: "02", isActive: normalizedPathname.startsWith("/crew") },
+    { name: "Technology", href: "/technology", number: "03", isActive: normalizedPathname.startsWith("/technology") },
+];
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<meta name="generator" content={Astro.generator} />
+		<title>{title} | Space Tourism</title>
+		
+		<style is:global>
+			body {
+				margin: 0;
+				width: 100%;
+				min-height: 100vh;
+				background-size: cover;
+				background-position: center;
+				background-attachment: fixed;
+				color: white;
+				background-color: #0b0d17;
+			}
+		</style>
+	</head>
+	<body class={bodyClass}>
+		<header>
+			<MainNavigation navData={navData} />
+		</header>
+		<slot />
+	</body>
+</html>

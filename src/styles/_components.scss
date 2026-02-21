@@ -1,0 +1,395 @@
+@use 'variables' as *;
+
+/* ----------------------- */
+/* 01. EXPLORE BUTTON      */
+/* ----------------------- */
+.explore-btn {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 272px;
+    height: 272px;
+    border-radius: 50%;
+    background-color: $color-white;
+    color: $color-blue-900;
+    text-decoration: none;
+    cursor: pointer;
+
+    // Font Styling
+    font-family: $font-serif;
+    font-size: 32px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: box-shadow 0.4s ease-in-out;
+
+    // The hover "halo" effect
+    &::after {
+        content: '';
+        position: absolute;
+        z-index: -1;
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        background-color: rgba($color-white, 0.1);
+        transition: transform 0.4s ease-in-out;
+    }
+
+    &:hover::after {
+        transform: scale(1.5);
+    }
+
+    // Mobile: 144px button with 18px font
+    @media (max-width: 767px) {
+        width: 144px;
+        height: 144px;
+        font-size: 18px;
+    }
+}
+
+
+/* ----------------------- */
+/* 02. PRIMARY NAVIGATION  */
+/* ----------------------- */
+.primary-navigation {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    position: relative;
+
+    @media (min-width: 1025px) {
+        padding-top: $spacing-500;
+    }
+
+    @media (max-width: 767px) {
+        padding-top: $spacing-300;
+    }
+}
+
+/* Logo section: logo + decorative line */
+.primary-navigation__logo {
+    display: flex;
+    align-items: center;
+    flex: 1 0 0;
+    position: relative;
+    z-index: 2;
+
+    a {
+        display: flex;
+        align-items: center;
+    }
+
+    img {
+        width: 48px;
+        height: 48px;
+        flex-shrink: 0;
+    }
+
+    // Desktop: pl-64px, gap-64px, line visible, overlaps nav with mr: -32px
+    @media (min-width: 1025px) {
+        padding-left: $spacing-800;
+        gap: $spacing-800;
+        margin-right: -32px;
+    }
+
+    // Tablet: max-w-160px, pl-40px, no line
+    @media (min-width: 768px) and (max-width: 1024px) {
+        max-width: 160px;
+        padding-left: $spacing-500;
+        margin-right: -32px;
+    }
+
+    // Mobile: logo 40px, pl-24px
+    @media (max-width: 767px) {
+        padding-left: $spacing-300;
+
+        img {
+            width: 40px;
+            height: 40px;
+        }
+    }
+}
+
+/* Decorative horizontal line (desktop only) */
+.primary-navigation__line {
+    display: none;
+
+    @media (min-width: 1025px) {
+        display: block;
+        flex: 1 0 0;
+        height: 1px;
+        background-color: $color-white;
+        opacity: 0.25;
+    }
+}
+
+/* Navigation links list */
+.primary-navigation__links {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    flex: 1 0 0;
+    position: relative;
+    z-index: 1;
+
+    // Desktop: glassmorphism, min-w-664px, px-64px, gap-48px
+    @media (min-width: 1025px) {
+        background: rgba($color-white, 0.05);
+        backdrop-filter: blur(40px);
+        min-width: 664px;
+        padding: 0 $spacing-800;
+        gap: $spacing-600;
+        margin-right: -32px;
+        overflow: clip;
+    }
+
+    // Tablet: glassmorphism, min-w-488px, px-40px, gap-48px
+    @media (min-width: 768px) and (max-width: 1024px) {
+        background: rgba($color-white, 0.05);
+        backdrop-filter: blur(40px);
+        min-width: 488px;
+        padding: 0 $spacing-500;
+        gap: $spacing-600;
+        margin-right: -32px;
+        overflow: clip;
+    }
+
+    li {
+        position: relative;
+    }
+
+    a {
+        display: flex;
+        align-items: center;
+        gap: $spacing-150;
+        height: 96px;
+        @include text-preset-8;
+        color: $color-white;
+        text-decoration: none;
+        border-bottom: 3px solid transparent;
+        transition: border-color 0.3s ease;
+
+        &:hover {
+            border-bottom-color: rgba($color-white, 0.5);
+        }
+
+        &.active {
+            border-bottom-color: $color-white;
+        }
+    }
+
+    .nav-number {
+        @include text-preset-8-bold;
+
+        // Tablet: hide numbers
+        @media (min-width: 768px) and (max-width: 1024px) {
+            display: none;
+        }
+    }
+
+    .nav-text {
+        @include text-preset-8;
+    }
+
+    // Mobile: drawer from the right
+    @media (max-width: 767px) {
+        position: fixed;
+        z-index: 1000;
+        top: 0;
+        bottom: 0;
+        right: 0;
+        width: 254px;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: flex-start;
+        padding: 118px 0 0 32px;
+        gap: $spacing-400;
+        background: rgba($color-blue-900, 0.15);
+        backdrop-filter: blur(80px);
+        transform: translateX(100%);
+        transition: transform 350ms ease-out;
+
+        &[data-visible="true"] {
+            transform: translateX(0%);
+        }
+
+        li {
+            width: 100%;
+        }
+
+        a {
+            height: auto;
+            width: 100%;
+            border-bottom: none;
+            border-right: 4px solid transparent;
+            padding: 4px 0;
+            display: flex;
+            align-items: center;
+
+            &:hover {
+                border-bottom: none;
+                border-right-color: rgba($color-white, 0.5);
+            }
+
+            &.active {
+                border-bottom: none;
+                border-right-color: $color-white;
+            }
+        }
+
+        .nav-number {
+            display: inline-block;
+            width: 1.5em;
+            margin-right: 12px;
+        }
+    }
+}
+
+/* Mobile hamburger menu button */
+.mobile-menu-toggle {
+    display: none;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    z-index: 2000;
+    position: absolute;
+    right: 32px;
+    top: 32px;
+
+    @media (max-width: 767px) {
+        display: block;
+    }
+
+    .icon-close {
+        display: none;
+    }
+
+    &[aria-expanded="true"] {
+        .icon-hamburger {
+            display: none;
+        }
+        .icon-close {
+            display: block;
+        }
+    }
+}
+
+
+/* ----------------------- */
+/* 03. UNDERLINE TABS      */
+/* ----------------------- */
+// Used for "Moon, Mars..." destination tabs
+.underline-indicators {
+    display: flex;
+    gap: $spacing-400;
+    list-style: none;
+    padding: 0;
+
+    button {
+        background: transparent;
+        border: none;
+        padding-bottom: $spacing-150;
+        cursor: pointer;
+
+        // Typography
+        @include text-preset-8;
+        color: $color-blue-300;
+        border-bottom: 3px solid transparent;
+        transition: all 0.3s ease;
+
+        &:hover {
+            border-bottom-color: rgba($color-white, 0.5);
+        }
+
+        &[aria-selected="true"] {
+            color: $color-white;
+            border-bottom-color: $color-white;
+        }
+    }
+}
+
+
+/* ----------------------- */
+/* 04. DOT INDICATORS      */
+/* ----------------------- */
+// Used for "Crew" carousel
+.dot-indicators {
+    display: flex;
+    gap: 16px;
+    list-style: none;
+    padding: 0;
+
+    @media (min-width: 1025px) {
+        gap: 40px;
+    }
+
+    button {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        border: none;
+        background-color: rgba($color-white, 0.17);
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+
+        @media (min-width: 1025px) {
+            width: 15px;
+            height: 15px;
+        }
+
+        &:hover {
+            background-color: rgba($color-white, 0.5);
+        }
+
+        &[aria-selected="true"] {
+            background-color: $color-white;
+        }
+    }
+}
+
+
+/* ----------------------- */
+/* 05. NUMBER INDICATORS   */
+/* ----------------------- */
+// Used for "Technology" carousel
+.number-indicators {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-400;
+    list-style: none;
+    padding: 0;
+
+    @media (max-width: 768px) {
+        flex-direction: row;
+    }
+
+    button {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        background-color: transparent;
+        border: 1px solid rgba($color-white, 0.25);
+        cursor: pointer;
+
+        @include text-preset-4;
+        font-size: 32px;
+        color: $color-white;
+        display: grid;
+        place-items: center;
+        transition: all 0.3s ease;
+
+        &:hover {
+            border-color: $color-white;
+        }
+
+        &[aria-selected="true"] {
+            background-color: $color-white;
+            color: $color-blue-900;
+            border-color: $color-white;
+        }
+    }
+}

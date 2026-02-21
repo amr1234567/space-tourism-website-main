@@ -1,0 +1,106 @@
+---
+import Layout from '../layouts/Layout.astro';
+import CrewCard from '../components/CrewCard.astro';
+import CrewDots from '../components/CrewDots.astro';
+import data from '../data/data.json';
+import '../styles/pages/_crew.scss';
+
+interface CrewMember {
+  name: string;
+  images: { png: string; webp: string };
+  role: string;
+  bio: string;
+}
+
+const crew = data.crew as CrewMember[];
+const defaultSlug = 'douglas-hurley';
+
+function toSlug(name: string): string {
+  return name.toLowerCase().replace(/\s+/g, '-');
+}
+---
+
+<Layout title="Crew" bodyClass="crew-page">
+  <main class="crew-main">
+    <div class="crew-container">
+
+      <!-- 02 MEET YOUR CREW -->
+      <div class="crew-page-title">
+        <span class="crew-page-title__number" aria-hidden="true">02</span>
+        <span class="crew-page-title__text">Meet Your Crew</span>
+      </div>
+
+      <!-- Content -->
+      <div class="crew-content">
+
+        <!-- Info: text cards only -->
+        <div class="crew-info">
+          {crew.map((member, index) => (
+            <CrewCard
+              member={member}
+              isActive={toSlug(member.name) === defaultSlug}
+              index={index}
+            />
+          ))}
+        </div>
+
+        <!-- Dots: standalone for independent ordering -->
+        <CrewDots crew={crew} activeSlug={defaultSlug} />
+
+        <!-- Images -->
+        <div class="crew-image-wrapper">
+          {crew.map((member) => {
+            const slug = toSlug(member.name);
+            const isActive = slug === defaultSlug;
+            return (
+              <div
+                class="crew-image-panel"
+                data-crew-image={slug}
+                style={isActive ? 'display: flex;' : 'display: none;'}
+              >
+                <picture>
+                  <source type="image/webp" srcset={member.images.webp} />
+                  <img
+                    class="crew-image"
+                    src={member.images.png}
+                    alt={member.name}
+                    width="539"
+                    height="676"
+                    loading={isActive ? 'eager' : 'lazy'}
+                  />
+                </picture>
+              </div>
+            );
+          })}
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <script>
+    import '../js/crew.js';
+  </script>
+</Layout>
+
+<style>
+  :global(.crew-page) {
+    background-image: url('/assets/crew/background-crew-mobile.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+  }
+
+  @media (min-width: 768px) {
+    :global(.crew-page) {
+      background-image: url('/assets/crew/background-crew-tablet.jpg');
+    }
+  }
+
+  @media (min-width: 1025px) {
+    :global(.crew-page) {
+      background-image: url('/assets/crew/background-crew-desktop.jpg');
+    }
+  }
+</style>

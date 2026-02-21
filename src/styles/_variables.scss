@@ -1,0 +1,228 @@
+/* ------------------- */
+/* 01. COLORS          */
+/* ------------------- */
+
+$color-blue-900: #0B0D17; // Dark Background
+$color-blue-300: #D0D6F9; // Light Text/Accents
+$color-white:    #FFFFFF; // Main Text
+
+// Semantic aliases (optional usage)
+$color-bg-dark:  $color-blue-900;
+$color-accent:   $color-blue-300;
+
+
+/* ------------------- */
+/* 02. TYPOGRAPHY      */
+/* ------------------- */
+
+// Font Families
+$font-serif:      "Bellefair", serif;
+$font-sans-cond:  "Barlow Condensed", sans-serif;
+$font-sans-normal:"Barlow", sans-serif;
+
+// Typography Mixins (Maps to the Design System Presets)
+
+// Preset 1: Giant Headings (e.g., "SPACE")
+@mixin text-preset-1 {
+  font-family: $font-serif;
+  font-size: 144px; // Exact from Figma
+  text-transform: uppercase;
+  letter-spacing: 0px;
+  line-height: 1; // Line height 100%
+}
+
+// Preset 2: Large Headings (e.g., "VENUS")
+@mixin text-preset-2 {
+  font-family: $font-serif;
+  font-size: 100px;
+  text-transform: uppercase;
+  letter-spacing: 0px;
+}
+
+// Preset 3: Medium Headings (e.g., "JUPITER & SATURN")
+@mixin text-preset-3 {
+  font-family: $font-serif;
+  font-size: 56px;
+  text-transform: uppercase;
+  letter-spacing: 0px;
+}
+
+// Preset 4: Small Headings (e.g., "URANUS, NEPTUNE...")
+@mixin text-preset-4 {
+  font-family: $font-serif;
+  font-size: 32px;
+  text-transform: uppercase;
+  letter-spacing: 0px;
+}
+
+// Preset 5: Small Condensed Heading (e.g., "SO, YOU WANT TO TRAVEL TO")
+@mixin text-preset-5 {
+  font-family: $font-sans-cond;
+  font-size: 28px;
+  text-transform: uppercase;
+  letter-spacing: 4px; // Exact from Figma
+  line-height: 1; // Line height 100%
+}
+
+// Preset 6: Subheading 1 (e.g., "384,400 KM")
+@mixin text-preset-6 {
+  font-family: $font-serif;
+  font-size: 28px;
+  text-transform: uppercase;
+  letter-spacing: 0px;
+}
+
+// Preset 7: Subheading 2 (e.g., "AVG. DISTANCE")
+@mixin text-preset-7 {
+  font-family: $font-sans-cond;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 2.35px; // Roughly 2px
+}
+
+// Preset 8: Nav Text (e.g., "DESTINATION")
+@mixin text-preset-8 {
+  font-family: $font-sans-cond;
+  font-size: 16px;
+  text-transform: uppercase;
+  letter-spacing: 2px; // Regular weight from Figma
+  line-height: 1; // Line height 100%
+}
+
+// Preset 8 Bold: Nav Text Bold (e.g., "01")
+@mixin text-preset-8-bold {
+  font-family: $font-sans-cond;
+  font-weight: 700;
+  font-size: 16px;
+  text-transform: uppercase;
+  letter-spacing: 2.7px; // Bold weight from Figma
+  line-height: 1; // Line height 100%
+}
+
+// Preset 9: Body Text (Paragraphs)
+@mixin text-preset-9 {
+  font-family: $font-sans-normal;
+  font-size: 18px;
+  line-height: 1.8; // Line height 180% from Figma
+  letter-spacing: 0px;
+}
+
+
+/* ------------------- */
+/* 03. SPACING         */
+/* ------------------- */
+
+// Variables based on the pixel values in the design
+$spacing-1600: 128px;
+$spacing-1200: 96px;
+$spacing-1000: 80px;
+$spacing-800:  64px;
+$spacing-600:  48px;
+$spacing-500:  40px;
+$spacing-400:  32px;
+$spacing-300:  24px;
+$spacing-200:  16px;
+$spacing-150:  12px;
+$spacing-100:  8px;
+$spacing-50:   4px;
+$spacing-25:   2px;
+
+/* ------------------- */
+/* 04. RESPONSIVE      */
+/*     TYPOGRAPHY      */
+/* ------------------- */
+
+// Destination name heading: 56px mobile → 80px tablet → 96px desktop
+@mixin text-preset-2-responsive {
+  font-family: $font-serif;
+  text-transform: uppercase;
+  letter-spacing: 0px;
+  font-size: 56px;
+
+  @media (min-width: 768px) {
+    font-size: 80px;
+  }
+
+  @media (min-width: 1025px) {
+    font-size: 96px;
+  }
+}
+
+// Page section heading: 16px mobile → 20px tablet → 28px desktop
+@mixin text-preset-5-responsive {
+  font-family: $font-sans-cond;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  font-size: 16px;
+
+  @media (min-width: 768px) {
+    font-size: 20px;
+    letter-spacing: 3.375px;
+  }
+
+  @media (min-width: 1025px) {
+    font-size: 28px;
+    letter-spacing: 4.725px;
+  }
+}
+
+// Tab/nav text: 14px mobile → 16px tablet+
+@mixin text-preset-8-responsive {
+  font-family: $font-sans-cond;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  line-height: 1;
+  font-size: 14px;
+
+  @media (min-width: 768px) {
+    font-size: 16px;
+  }
+}
+
+// Body/description text: 15px mobile → 16px tablet → 18px desktop
+@mixin text-preset-9-responsive {
+  font-family: $font-sans-normal;
+  line-height: 1.8;
+  letter-spacing: 0px;
+  font-size: 15px;
+
+  @media (min-width: 768px) {
+    font-size: 16px;
+  }
+
+  @media (min-width: 1025px) {
+    font-size: 18px;
+  }
+}
+
+// Crew member name: 24px mobile → 40px tablet → 56px desktop (Bellefair)
+@mixin text-preset-3-responsive {
+  font-family: $font-serif;
+  font-size: 24px;
+  text-transform: uppercase;
+  font-weight: 400;
+
+  @media (min-width: 768px) {
+    font-size: 40px;
+  }
+
+  @media (min-width: 1025px) {
+    font-size: 56px;
+  }
+}
+
+// Crew member role: 18px mobile → 24px tablet → 32px desktop (Bellefair, uppercase)
+@mixin text-preset-4-responsive {
+  font-family: $font-serif;
+  font-size: 18px;
+  text-transform: uppercase;
+  font-weight: 400;
+
+  @media (min-width: 768px) {
+    font-size: 24px;
+  }
+
+  @media (min-width: 1025px) {
+    font-size: 32px;
+  }
+}

@@ -1,0 +1,162 @@
+@use '../variables' as *;
+
+/* ============================= */
+/* HOME PAGE                     */
+/* ============================= */
+
+.home-main {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: calc(100vh - 96px);
+	width: 100%;
+}
+
+/* ============================= */
+/* CONTAINER - Desktop: row      */
+/*             Tablet/Mobile: col*/
+/* ============================= */
+
+.home-container {
+	width: 100%;
+	max-width: 1110px;
+	margin: 0 auto;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: $spacing-1000;
+
+	// Desktop: Side by side (text left, button right)
+	@media (min-width: 1025px) {
+		flex-direction: row;
+		padding: 0 $spacing-1200;
+	}
+
+	// Tablet: Stacked centered
+	@media (min-width: 768px) and (max-width: 1024px) {
+		flex-direction: column;
+		align-items: center;
+		text-align: center;
+		gap: $spacing-800;
+		padding: $spacing-600 $spacing-300;
+	}
+
+	// Mobile: Stacked centered
+	@media (max-width: 767px) {
+		flex-direction: column;
+		align-items: center;
+		text-align: center;
+		gap: $spacing-600;
+		padding: $spacing-300;
+	}
+}
+
+/* ============================= */
+/* TEXT CONTENT (Left on desktop) */
+/* ============================= */
+
+.home-hero__content {
+	display: flex;
+	flex: 1;
+
+	@media (max-width: 1024px) {
+		width: 100%;
+		justify-content: center;
+	}
+}
+
+.home-hero__inner {
+	display: flex;
+	flex-direction: column;
+	gap: $spacing-300;
+
+	@media (min-width: 1025px) {
+		max-width: 540px;
+	}
+
+	@media (min-width: 768px) and (max-width: 1024px) {
+		max-width: 540px;
+	}
+
+	@media (max-width: 767px) {
+		max-width: 100%;
+	}
+}
+
+/* Subheading */
+.home-hero__subheading {
+	@include text-preset-5;
+	color: $color-blue-300;
+	margin: 0;
+
+	@media (min-width: 768px) and (max-width: 1024px) {
+		font-size: 20px;
+		letter-spacing: 3.38px;
+	}
+
+	@media (max-width: 767px) {
+		font-size: 16px;
+		letter-spacing: 2.7px;
+	}
+}
+
+/* Main title */
+.home-hero__title {
+	@include text-preset-1;
+	color: $color-white;
+	margin: 0;
+
+	@media (min-width: 1025px) {
+		font-size: 144px;
+	}
+
+	@media (min-width: 768px) and (max-width: 1024px) {
+		font-size: 150px;
+	}
+
+	@media (max-width: 767px) {
+		font-size: 80px;
+	}
+}
+
+/* Description */
+.home-hero__description {
+	@include text-preset-9;
+	color: $color-blue-300;
+	margin: 0;
+
+	@media (min-width: 1025px) {
+		font-size: 18px;
+	}
+
+	@media (min-width: 768px) and (max-width: 1024px) {
+		font-size: 16px;
+	}
+
+	@media (max-width: 767px) {
+		font-size: 15px;
+	}
+}
+
+/* ============================= */
+/* BUTTON (Right on desktop)     */
+/* ============================= */
+
+.home-hero__button {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex: 1;
+
+	@media (max-width: 1024px) {
+		flex: none;
+	}
+
+	@media (max-width: 767px) {
+		.explore-btn {
+			width: 150px;
+			height: 150px;
+			font-size: 20px;
+		}
+	}
+}

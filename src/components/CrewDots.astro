@@ -1,0 +1,36 @@
+---
+interface CrewMember {
+  name: string;
+  images: { png: string; webp: string };
+  role: string;
+  bio: string;
+}
+
+interface Props {
+  crew: CrewMember[];
+  activeSlug: string;
+}
+
+const { crew, activeSlug } = Astro.props;
+
+function toSlug(name: string): string {
+  return name.toLowerCase().replace(/\s+/g, '-');
+}
+---
+
+<div class="crew-dots dot-indicators" role="tablist" aria-label="Crew members">
+  {crew.map((member) => {
+    const slug = toSlug(member.name);
+    const isActive = slug === activeSlug;
+    return (
+      <button
+        role="tab"
+        id={`crew-tab-${slug}`}
+        aria-selected={isActive ? 'true' : 'false'}
+        aria-controls={`crew-panel-${slug}`}
+        data-target={slug}
+        aria-label={member.name}
+      />
+    );
+  })}
+</div>

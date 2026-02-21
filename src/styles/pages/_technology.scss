@@ -1,0 +1,225 @@
+@use '../variables' as *;
+
+/* ============================= */
+/* TECHNOLOGY PAGE               */
+/* ============================= */
+
+.tech-main {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+.tech-container {
+  width: 100%;
+  padding: 88px $spacing-300 $spacing-600;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: $spacing-400;
+
+  @media (min-width: 768px) {
+    padding: 136px $spacing-500 56px;
+    gap: $spacing-500;
+  }
+
+  @media (min-width: 1025px) {
+    padding: 212px 0 0 165px;
+    max-width: none;
+    width: 100%;
+    gap: $spacing-600;
+  }
+}
+
+/* ─── Page Title ─────────────────────────────────────────────── */
+
+.tech-page-title {
+  @include text-preset-5-responsive;
+  display: flex;
+  align-items: center;
+  gap: $spacing-300;
+  justify-content: center;
+
+  @media (min-width: 768px) {
+    justify-content: flex-start;
+  }
+
+  @media (min-width: 1025px) {
+    justify-content: flex-start;
+  }
+}
+
+.tech-page-title__number {
+  font-weight: 700;
+  opacity: 0.25;
+  color: $color-white;
+}
+
+.tech-page-title__text {
+  color: $color-white;
+}
+
+/* ─── Content Layout ─────────────────────────────────────────── */
+
+.tech-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  width: 100%;
+  gap: $spacing-400;
+
+  @media (min-width: 768px) {
+    gap: $spacing-500;
+  }
+
+  @media (min-width: 1025px) {
+    flex-direction: row;
+    align-items: center;
+    gap: $spacing-1000;
+  }
+}
+
+/* ─── Number Tabs ─────────────────────────────────────────────── */
+
+.tech-tabs.number-indicators {
+  order: 2;
+  flex-direction: row;
+  gap: $spacing-200;
+
+  @media (min-width: 768px) {
+    gap: $spacing-300;
+  }
+
+  @media (min-width: 1025px) {
+    order: 1;
+    flex-direction: column;
+    gap: $spacing-400;
+    flex-shrink: 0;
+  }
+
+  button {
+    width: 40px;
+    height: 40px;
+    font-size: 16px;
+
+    @media (min-width: 768px) {
+      width: 60px;
+      height: 60px;
+      font-size: 24px;
+    }
+
+    @media (min-width: 1025px) {
+      width: 80px;
+      height: 80px;
+      font-size: 32px;
+    }
+  }
+}
+
+/* ─── Info Column ────────────────────────────────────────────── */
+
+.tech-info {
+  order: 3;
+  width: 100%;
+  text-align: center;
+  padding: 0 $spacing-300;
+
+  @media (min-width: 768px) {
+    max-width: 512px;
+    padding: 0;
+  }
+
+  @media (min-width: 1025px) {
+    order: 2;
+    text-align: left;
+    max-width: 470px;
+    flex-shrink: 0;
+    padding: 0;
+  }
+}
+
+/* ─── Tech Card ──────────────────────────────────────────────── */
+
+.tech-card {
+  display: none;
+  width: 100%;
+}
+
+.tech-card__subheading {
+  @include text-preset-7;
+  color: $color-accent;
+  margin: 0 0 $spacing-200;
+  letter-spacing: 2.35px;
+}
+
+.tech-card__name {
+  @include text-preset-3-responsive;
+  color: $color-white;
+  margin: 0 0 $spacing-200;
+
+  @media (min-width: 768px) {
+    margin-bottom: $spacing-300;
+  }
+}
+
+.tech-card__description {
+  @include text-preset-9-responsive;
+  color: $color-accent;
+  margin: 0;
+}
+
+/* ─── Image Wrapper ──────────────────────────────────────────── */
+
+.tech-image-wrapper {
+  order: 1;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+
+  @media (min-width: 1025px) {
+    order: 3;
+    justify-content: flex-end;
+    flex: 1;
+    align-self: stretch;
+    align-items: center;
+  }
+}
+
+/* ─── Image Panel ────────────────────────────────────────────── */
+
+.tech-image-panel {
+  display: none;
+  width: 100%;
+  justify-content: center;
+
+  @media (min-width: 1025px) {
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+  }
+}
+
+/* ─── Tech Image ─────────────────────────────────────────────── */
+
+.tech-image {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+
+  @media (min-width: 768px) {
+    height: 310px;
+  }
+
+  @media (min-width: 1025px) {
+    width: 100%;
+    max-width: 515px;
+    height: 527px;
+    object-fit: cover;
+    object-position: center;
+  }
+}

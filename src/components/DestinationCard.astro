@@ -1,0 +1,47 @@
+---
+interface Destination {
+  name: string;
+  images: {
+    png: string;
+    webp: string;
+  };
+  description: string;
+  distance: string;
+  travel: string;
+}
+
+interface Props {
+  destination: Destination;
+  isActive: boolean;
+}
+
+const { destination, isActive } = Astro.props;
+const slug = destination.name.toLowerCase();
+---
+
+<div
+  class="destination-card"
+  id={`destination-panel-${slug}`}
+  role="tabpanel"
+  aria-label={destination.name}
+  aria-hidden={isActive ? "false" : "true"}
+  data-destination={slug}
+  style={isActive ? "display: block;" : "display: none;"}
+>
+  <h2 class="destination-card__name">{destination.name}</h2>
+
+  <p class="destination-card__description">{destination.description}</p>
+
+  <hr class="destination-card__divider" aria-hidden="true" />
+
+  <div class="destination-card__stats">
+    <div class="destination-card__stat">
+      <span class="destination-card__stat-label">Avg. Distance</span>
+      <span class="destination-card__stat-value">{destination.distance}</span>
+    </div>
+    <div class="destination-card__stat">
+      <span class="destination-card__stat-label">Est. Travel Time</span>
+      <span class="destination-card__stat-value">{destination.travel}</span>
+    </div>
+  </div>
+</div>

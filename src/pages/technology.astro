@@ -1,0 +1,135 @@
+---
+import Layout from '../layouts/Layout.astro';
+import data from '../data/data.json';
+import '../styles/pages/_technology.scss';
+
+interface Technology {
+  name: string;
+  images: { portrait: string; landscape: string };
+  description: string;
+}
+
+const technology = data.technology as Technology[];
+const defaultSlug = 'launch-vehicle';
+
+function toSlug(name: string): string {
+  return name.toLowerCase().replace(/\s+/g, '-');
+}
+---
+
+<Layout title="Technology" bodyClass="technology-page">
+  <style>
+    :global(.technology-page) {
+      background-image: url('/assets/technology/background-technology-mobile.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+    }
+    @media (min-width: 768px) {
+      :global(.technology-page) {
+        background-image: url('/assets/technology/background-technology-tablet.jpg');
+      }
+    }
+    @media (min-width: 1025px) {
+      :global(.technology-page) {
+        background-image: url('/assets/technology/background-technology-desktop.jpg');
+      }
+    }
+  </style>
+
+  <main class="tech-main">
+    <div class="tech-container">
+
+      <!-- 03 SPACE LAUNCH 101 -->
+      <div class="tech-page-title">
+        <span class="tech-page-title__number" aria-hidden="true">03</span>
+        <span class="tech-page-title__text">Space Launch 101</span>
+      </div>
+
+      <!-- Content -->
+      <div class="tech-content">
+
+        <!-- Images (shown first on mobile/tablet) -->
+        <div class="tech-image-wrapper">
+          {technology.map((tech) => {
+            const slug = toSlug(tech.name);
+            const isActive = slug === defaultSlug;
+            return (
+              <div
+                class="tech-image-panel"
+                data-tech-image={slug}
+                style={isActive ? 'display: flex;' : 'display: none;'}
+              >
+                <picture>
+                  <source
+                    media="(min-width: 1025px)"
+                    srcset={tech.images.portrait}
+                  />
+                  <img
+                    class="tech-image"
+                    src={tech.images.landscape}
+                    alt={tech.name}
+                    loading={isActive ? 'eager' : 'lazy'}
+                  />
+                </picture>
+              </div>
+            );
+          })}
+        </div>
+
+        <!-- Number tabs -->
+        <div
+          class="tech-tabs number-indicators"
+          role="tablist"
+          aria-label="Technology items"
+        >
+          {technology.map((tech, index) => {
+            const slug = toSlug(tech.name);
+            const isActive = slug === defaultSlug;
+            return (
+              <button
+                role="tab"
+                id={`tech-tab-${slug}`}
+                aria-selected={isActive ? 'true' : 'false'}
+                aria-controls={`tech-panel-${slug}`}
+                data-target={slug}
+                aria-label={tech.name}
+              >
+                {index + 1}
+              </button>
+            );
+          })}
+        </div>
+
+        <!-- Info cards -->
+        <div class="tech-info">
+          {technology.map((tech) => {
+            const slug = toSlug(tech.name);
+            const isActive = slug === defaultSlug;
+            return (
+              <article
+                class="tech-card"
+                id={`tech-panel-${slug}`}
+                role="tabpanel"
+                aria-hidden={isActive ? 'false' : 'true'}
+                data-tech={slug}
+                style={isActive ? 'display: block;' : 'display: none;'}
+                aria-labelledby={`tech-tab-${slug}`}
+              >
+                <p class="tech-card__subheading">The Terminology...</p>
+                <h2 class="tech-card__name">{tech.name}</h2>
+                <p class="tech-card__description">{tech.description}</p>
+              </article>
+            );
+          })}
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <script>
+    import '../js/technology.js';
+  </script>
+</Layout>

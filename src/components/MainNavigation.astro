@@ -1,0 +1,71 @@
+---
+type NavItemData = {
+    name: string;
+    href: string;
+    number: string;
+    isActive?: boolean;
+};
+
+type Props = {
+    navData?: NavItemData[];
+    currentPage?: string;
+};
+
+const defaultNavData: NavItemData[] = [
+    { name: "Home", href: "/", number: "00", isActive: true },
+    { name: "Destination", href: "#", number: "01" },
+    { name: "Crew", href: "#", number: "02" },
+    { name: "Technology", href: "#", number: "03" },
+];
+
+const { navData = defaultNavData } = Astro.props as Props;
+---
+
+<nav class="primary-navigation">
+    <div class="primary-navigation__logo">
+        <a href="/">
+            <img src="/assets/shared/logo.svg" alt="Space Tourism Logo" />
+        </a>
+        <div class="primary-navigation__line"></div>
+    </div>
+    
+    <button 
+        class="mobile-menu-toggle" 
+        aria-controls="primary-navigation" 
+        aria-expanded="false"
+        aria-label="Toggle navigation menu"
+    >
+        <img class="icon-hamburger" src="/assets/shared/icon-hamburger.svg" alt="" aria-hidden="true" />
+        <img class="icon-close" src="/assets/shared/icon-close.svg" alt="" aria-hidden="true" />
+    </button>
+
+    <ul id="primary-navigation" data-visible="false" class="primary-navigation__links">
+        {
+            navData.map((item) => (
+                <li>
+                    <a href={item.href} class={item.isActive ? "active" : ""}>
+                        <span class="nav-number" aria-hidden="true">{item.number}</span>
+                        <span class="nav-text">{item.name}</span>
+                    </a>
+                </li>
+            ))
+        }
+    </ul>
+</nav>
+
+<script>
+    const nav = document.querySelector(".primary-navigation__links");
+    const navToggle = document.querySelector(".mobile-menu-toggle");
+
+    navToggle?.addEventListener("click", () => {
+        const visibility = nav?.getAttribute("data-visible");
+
+        if (visibility === "false") {
+            nav?.setAttribute("data-visible", "true");
+            navToggle.setAttribute("aria-expanded", "true");
+        } else {
+            nav?.setAttribute("data-visible", "false");
+            navToggle.setAttribute("aria-expanded", "false");
+        }
+    });
+</script>

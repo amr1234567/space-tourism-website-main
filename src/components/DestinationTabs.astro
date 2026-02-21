@@ -1,0 +1,42 @@
+---
+interface Destination {
+  name: string;
+  images: {
+    png: string;
+    webp: string;
+  };
+  description: string;
+  distance: string;
+  travel: string;
+}
+
+interface Props {
+  destinations: Destination[];
+  activeSlug: string;
+}
+
+const { destinations, activeSlug } = Astro.props;
+---
+
+<div
+  class="underline-indicators destination-tabs"
+  role="tablist"
+  aria-label="Destination options"
+>
+  {
+    destinations.map((dest) => {
+      const slug = dest.name.toLowerCase();
+      const isActive = slug === activeSlug;
+      return (
+        <button
+          role="tab"
+          aria-selected={isActive ? "true" : "false"}
+          aria-controls={`destination-panel-${slug}`}
+          data-target={slug}
+        >
+          {dest.name}
+        </button>
+      );
+    })
+  }
+</div>

@@ -1,0 +1,41 @@
+@use 'variables' as *;
+
+/* ==================== */
+/* GLOBAL STYLES        */
+/* ==================== */
+
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+}
+
+body {
+    background-color: $color-blue-900;
+    color: $color-white;
+    font-family: $font-sans-normal;
+}
+
+/* ==================== */
+/* HEADER & NAVIGATION  */
+/* ==================== */
+
+header {
+    position: relative;
+    z-index: 100;
+
+    // Desktop: pt-40px, pr-32px only
+    @media (min-width: 1025px) {
+        padding: $spacing-500 32px 0 0;
+    }
+
+    // Tablet: pr-32px only
+    @media (min-width: 768px) and (max-width: 1024px) {
+        padding: 0 32px 0 0;
+    }
+
+    // Mobile: py-24px
+    @media (max-width: 767px) {
+        padding: $spacing-300 0;
+    }
+}

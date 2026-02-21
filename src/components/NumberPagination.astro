@@ -1,0 +1,24 @@
+---
+type Props = {
+    min?: number;
+    max?: number;
+    selectedIndicator?: number;
+};
+
+const { min = 1, max = 3, selectedIndicator = 1 } = Astro.props as Props;
+
+const range = max - min + 1;
+const indicators = Array.from({ length: range }, (_, i) => min + i);
+---
+
+<div class="number-indicators">
+    {
+        indicators.map((indicator) => {
+            return (
+                <button aria-selected={indicator === selectedIndicator}>
+                    {indicator}
+                </button>
+            );
+        })
+    }
+</div>

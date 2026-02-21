@@ -1,0 +1,33 @@
+---
+interface CrewMember {
+  name: string;
+  images: { png: string; webp: string };
+  role: string;
+  bio: string;
+}
+
+interface Props {
+  member: CrewMember;
+  isActive: boolean;
+  index: number;
+}
+
+const { member, isActive, index } = Astro.props;
+const slug = member.name.toLowerCase().replace(/\s+/g, '-');
+---
+
+<article
+  class="crew-card"
+  id={`crew-panel-${slug}`}
+  role="tabpanel"
+  aria-hidden={isActive ? 'false' : 'true'}
+  data-crew={slug}
+  style={isActive ? 'display: block;' : 'display: none;'}
+  aria-labelledby={`crew-tab-${slug}`}
+>
+  <div class="crew-card__rank-name">
+    <p class="crew-card__role">{member.role}</p>
+    <h2 class="crew-card__name">{member.name}</h2>
+  </div>
+  <p class="crew-card__bio">{member.bio}</p>
+</article>

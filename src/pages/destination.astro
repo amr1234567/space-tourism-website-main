@@ -1,0 +1,89 @@
+---
+import Layout from '../layouts/Layout.astro';
+import DestinationTabs from '../components/DestinationTabs.astro';
+import DestinationCard from '../components/DestinationCard.astro';
+import data from '../data/data.json';
+import '../styles/pages/_destination.scss';
+
+const destinations = data.destinations;
+const defaultSlug = "moon";
+---
+
+<Layout title="Destination" bodyClass="destination-page">
+  <main class="destination-main">
+    <div class="destination-container">
+
+      <!-- 01 PICK YOUR DESTINATION -->
+      <div class="destination-page-title" aria-label="Page section 01">
+        <span class="destination-page-title__number" aria-hidden="true">01</span>
+        <span class="destination-page-title__text">Pick Your Destination</span>
+      </div>
+
+      <!-- Content: image + info -->
+      <div class="destination-content">
+
+        <!-- Planet images (one per destination, only active is visible) -->
+        <div class="destination-image-wrapper">
+          {destinations.map((dest) => {
+            const slug = dest.name.toLowerCase();
+            const isActive = slug === defaultSlug;
+            return (
+              <picture
+                data-destination-image={slug}
+                class={isActive ? 'is-active' : undefined}
+              >
+                <source type="image/webp" srcset={dest.images.webp} />
+                <img
+                  class="destination-image"
+                  src={dest.images.png}
+                  alt={`${dest.name}`}
+                  width="480"
+                  height="480"
+                />
+              </picture>
+            );
+          })}
+        </div>
+
+        <!-- Info: tabs + cards -->
+        <div class="destination-info">
+          <DestinationTabs destinations={destinations} activeSlug={defaultSlug} />
+
+          {destinations.map((dest) => (
+            <DestinationCard
+              destination={dest}
+              isActive={dest.name.toLowerCase() === defaultSlug}
+            />
+          ))}
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <script>
+    import '../js/destination.js';
+  </script>
+</Layout>
+
+<style>
+  :global(.destination-page) {
+    background-image: url('/assets/destination/background-destination-mobile.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+  }
+
+  @media (min-width: 768px) {
+    :global(.destination-page) {
+      background-image: url('/assets/destination/background-destination-tablet.jpg');
+    }
+  }
+
+  @media (min-width: 1025px) {
+    :global(.destination-page) {
+      background-image: url('/assets/destination/background-destination-desktop.jpg');
+    }
+  }
+</style>

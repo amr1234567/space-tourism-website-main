@@ -1,17 +1,46 @@
 ---
-
+import Layout from "../layouts/Layout.astro";
+import ExploreButton from "../components/ExploreButton.astro";
+import "../styles/pages/_home.scss";
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout title="Home" bodyClass="home-page">
+	<style>
+		:global(.home-page) {
+			/* Desktop Background */
+			background-image: url("/assets/home/background-home-desktop.jpg");
+		}
+
+		@media (max-width: 1024px) {
+			:global(.home-page) {
+				background-image: url("/assets/home/background-home-tablet.jpg");
+			}
+		}
+
+		@media (max-width: 767px) {
+			:global(.home-page) {
+				background-image: url("/assets/home/background-home-mobile.jpg");
+			}
+		}
+	</style>
+
+	<main class="home-main">
+		<div class="home-container">
+			<!-- Hero Content Section -->
+			<div class="home-hero__content">
+				<div class="home-hero__inner">
+					<p class="home-hero__subheading">So, you want to travel to</p>
+					<h1 class="home-hero__title">Space</h1>
+					<p class="home-hero__description">
+						Let's face it; if you want to go to space, you might as well do it in style. Besides, who else has a spaceship that looks this good? It's time to explore the universe.
+					</p>
+				</div>
+			</div>
+
+			<!-- Explore Button Section -->
+			<div class="home-hero__button">
+				<ExploreButton title="Explore" />
+			</div>
+		</div>
+	</main>
+</Layout>

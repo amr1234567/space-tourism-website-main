@@ -1,0 +1,248 @@
+@use '../variables' as *;
+
+/* ============================= */
+/* CREW PAGE                     */
+/* ============================= */
+
+.crew-main {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.crew-container {
+  width: 100%;
+  max-width: 1110px;
+  margin: 0 auto;
+  padding: $spacing-300;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: $spacing-300;
+
+  @media (min-width: 768px) {
+    padding: $spacing-500;
+  }
+
+  @media (min-width: 1025px) {
+    padding: $spacing-600 0;
+  }
+}
+
+/* ─── Page Title ─────────────────────────────────────────────── */
+
+.crew-page-title {
+  @include text-preset-5-responsive;
+  display: flex;
+  align-items: center;
+  gap: $spacing-300;
+  justify-content: center;
+  letter-spacing: 2.4px;
+
+  @media (min-width: 768px) {
+    justify-content: flex-start;
+    letter-spacing: 3px;
+  }
+
+  @media (min-width: 1025px) {
+    justify-content: flex-start;
+    letter-spacing: 4.725px;
+  }
+}
+
+.crew-page-title__number {
+  font-weight: 700;
+  opacity: 0.25;
+  color: $color-white;
+}
+
+.crew-page-title__text {
+  color: $color-white;
+}
+
+/* ─── Content Layout ─────────────────────────────────────────── */
+
+.crew-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  width: 100%;
+  gap: $spacing-400;
+
+  @media (min-width: 1025px) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr auto;
+    grid-template-areas:
+      "info  image"
+      "dots  image";
+    align-items: stretch;
+    gap: 0 $spacing-400;
+  }
+}
+
+/* ─── Info Column ────────────────────────────────────────────── */
+
+.crew-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+  order: 3;
+  padding-top: $spacing-500;
+
+  @media (min-width: 768px) {
+    order: 1;
+    max-width: 512px;
+    padding-top: $spacing-500;
+  }
+
+  @media (min-width: 1025px) {
+    grid-area: info;
+    align-items: flex-start;
+    text-align: left;
+    order: unset;
+    min-width: 445px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100%;
+    padding-top: 0;
+  }
+}
+
+/* ─── Crew Card ──────────────────────────────────────────────── */
+
+.crew-card {
+  display: none;
+  width: 100%;
+}
+
+.crew-card__rank-name {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: $spacing-300;
+
+  @media (min-width: 768px) {
+    gap: $spacing-200;
+  }
+}
+
+.crew-card__role {
+  @include text-preset-4-responsive;
+  opacity: 0.5;
+  color: $color-white;
+  margin: 0;
+}
+
+.crew-card__name {
+  @include text-preset-3-responsive;
+  color: $color-white;
+  margin: 0;
+}
+
+.crew-card__bio {
+  font-family: $font-sans-normal;
+  font-size: 15px;
+  line-height: 1.8;
+  color: $color-accent;
+  margin: 0;
+
+  @media (min-width: 768px) {
+    font-size: 16px;
+  }
+
+  @media (min-width: 1025px) {
+    font-size: 18px;
+  }
+}
+
+/* ─── Crew Dots ──────────────────────────────────────────────── */
+
+.crew-dots {
+  order: 2;
+  margin: 0;
+
+  @media (min-width: 768px) {
+    order: 2;
+  }
+
+  @media (min-width: 1025px) {
+    grid-area: dots;
+    order: unset;
+    margin: 0;
+    padding-bottom: $spacing-600;
+    align-self: end;
+  }
+}
+
+/* ─── Image Wrapper ──────────────────────────────────────────── */
+
+.crew-image-wrapper {
+  order: 1;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  border-bottom: 1px solid rgba($color-white, 0.25);
+
+  @media (min-width: 768px) {
+    order: 3;
+    border-bottom: none;
+    max-width: 447px;
+  }
+
+  @media (min-width: 1025px) {
+    grid-area: image;
+    order: unset;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    height: 100%;
+    max-width: none;
+    border-bottom: none;
+  }
+}
+
+/* ─── Image Panel ────────────────────────────────────────────── */
+
+.crew-image-panel {
+  display: none;
+  justify-content: center;
+  align-items: flex-end;
+  width: 100%;
+
+  @media (min-width: 768px) {
+    align-items: flex-start;
+  }
+
+  @media (min-width: 1025px) {
+    align-items: flex-end;
+  }
+}
+
+/* ─── Crew Image ─────────────────────────────────────────────── */
+
+.crew-image {
+  display: block;
+  width: 271px;
+  height: 340px;
+  object-fit: contain;
+  object-position: bottom center;
+
+  @media (min-width: 768px) {
+    width: 447px;
+    height: 560px;
+    -webkit-mask-image: linear-gradient(to bottom, black 77%, transparent 100%);
+    mask-image: linear-gradient(to bottom, black 77%, transparent 100%);
+  }
+
+  @media (min-width: 1025px) {
+    width: 539px;
+    height: 676px;
+    -webkit-mask-image: linear-gradient(to bottom, black 77%, transparent 100%);
+    mask-image: linear-gradient(to bottom, black 77%, transparent 100%);
+  }
+}
